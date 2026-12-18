@@ -1,0 +1,108 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-fcos
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code and weights
+    source: pytorch/vision (torchvision)
+    url: https://github.com/pytorch/vision
+    license: BSD-3-Clause
+  - component: Training data
+    source: COCO 2017
+    url: https://cocodataset.org/
+    license: CC BY 4.0
+conversion_inputs:
+  included:
+  - path: conversion/assets/fcos-resnet50-det/fcos-resnet50-det.onnx
+    size: 131221169
+    sha256: 4ddf20fb04d8359268ae233b005ca96c73d109f4c64495b0b9856b2ed6667aa2
+  not_included: []
+tasks:
+  detect:
+  - fcos-resnet50-det
+models:
+  fcos-resnet50-det:
+    task: detect
+    chips:
+      a1000:
+        parts:
+        - package: fcos-resnet50-det-a1000
+          stage: null
+          path: model/a1000/fcos-resnet50-det-a1000
+          config: conversion/configs/a1000/fcos-resnet50-det-a1000/detect.yaml
+          benchmark: benchmarks/a1000/fcos-resnet50-det-a1000/detect.md
+          model_uid: 249050730
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 15
+          size: 88700340
+          files:
+            fcos-resnet50-det.ModelGraph.bin: f6bc449e433b22a85e7ed050542dd8e126ed6c428c2bf666e28167013617f046
+            fcos-resnet50-det.ModelGraph.bin.txt: 321399630441609ec70c35842e3ceba097c670eaa880c3afe1574b8eb5ba518d
+            fcos-resnet50-det.meta: 9dc8dca1ed3bd29c3e686d0c3539d77aa6a1c97215677c967bd7d687345c8489
+            fcos-resnet50-det.sdag.bin: fa79ca06f4e5046adbebfd56d2ad30b58f5f3c27c12cee2479e184a9ebacfe2a
+            weights.bin: 6b57331c9f0983b6915912e565bb37f5ff23241f48c32a95cc7a5264d314569e
+          board_status: supported
+      c1200:
+        parts:
+        - package: fcos-resnet50-det-c1200
+          stage: null
+          path: model/c1200/fcos-resnet50-det-c1200
+          config: conversion/configs/c1200/fcos-resnet50-det-c1200/detect.yaml
+          benchmark: benchmarks/c1200/fcos-resnet50-det-c1200/detect.md
+          model_uid: 3572134005
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 15
+          size: 88708019
+          files:
+            fcos-resnet50-det.ModelGraph.bin: f6bc449e433b22a85e7ed050542dd8e126ed6c428c2bf666e28167013617f046
+            fcos-resnet50-det.ModelGraph.bin.txt: 321399630441609ec70c35842e3ceba097c670eaa880c3afe1574b8eb5ba518d
+            fcos-resnet50-det.meta: 53660a130f192af43c7215f297c842fe146215169f040fd33dedde8ed466fd42
+            fcos-resnet50-det.sdag.bin: 3388d2cbb9ab515a7ef98a7c73e97fd479f24d6ac071c1615b061f53d98318c4
+            weights.bin: c49c28acfc96f0248e6347e345be02859df9976547c864151085f65eb10d07f5
+          board_status: supported

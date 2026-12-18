@@ -1,0 +1,57 @@
+# BSTNNX 8.3.1 compile config for model/a1000/fcos-resnet50-det-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/fcos-resnet50-det-a1000/detect.yaml
+DSP_int16_priority: true
+EDP_int16_priority: true
+GEMM_int16_priority: true
+accuracy_level: 2
+auto_dal.dal_model: true
+auto_dal.tuning_mode: all
+calibration_method: percentile_0.9999
+convert_concat_to_edp: all
+device_engine: A1000B0
+enable_dsp_custom: false
+enable_static_dag: true
+inputs:
+- data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npy/fcos-resnet50-det
+  name: input
+  non_image_input: true
+license_free: true
+merge_output_convs: false
+model_name: fcos-resnet50-det
+model_path: ./assets/fcos-resnet50-det/fcos-resnet50-det.onnx
+net_batch_size: 1
+no_convert_matmul_gemm_to_conv: all
+optimization_passes_config:
+  remove:
+  - fuse_lonely_arith_with_conv
+  - fuse_conv_add
+priority_range: 100-700, 1500
+quantization_method: weight_perchannel
+result_dir: ./output/fcos-resnet50-det-a1000
+resume: false
+save_output_level: 1
+size_limit: 200
+skip_load_check: true
+tensor_order:
+  input: WHD
+stage:
+- priority: 100
+  stage_name: pre_processing_stage
+- priority: 200
+  stage_name: graph_optimization_stage
+- priority: 250
+  stage_name: model_solidation_stage
+- priority: 300
+  stage_name: quantization_stage
+- priority: 400
+  stage_name: graph_partition_stage
+- priority: 500
+  stage_name: section_binding_stage
+- priority: 600
+  stage_name: code_generation_stage
+- priority: 700
+  stage_name: code_compilation_stage
+- priority: 1500
+  stage_name: userland_stage
+user_auto_test: false

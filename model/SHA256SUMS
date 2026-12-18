@@ -1,0 +1,10 @@
+f6bc449e433b22a85e7ed050542dd8e126ed6c428c2bf666e28167013617f046  a1000/fcos-resnet50-det-a1000/fcos-resnet50-det.ModelGraph.bin
+321399630441609ec70c35842e3ceba097c670eaa880c3afe1574b8eb5ba518d  a1000/fcos-resnet50-det-a1000/fcos-resnet50-det.ModelGraph.bin.txt
+9dc8dca1ed3bd29c3e686d0c3539d77aa6a1c97215677c967bd7d687345c8489  a1000/fcos-resnet50-det-a1000/fcos-resnet50-det.meta
+fa79ca06f4e5046adbebfd56d2ad30b58f5f3c27c12cee2479e184a9ebacfe2a  a1000/fcos-resnet50-det-a1000/fcos-resnet50-det.sdag.bin
+6b57331c9f0983b6915912e565bb37f5ff23241f48c32a95cc7a5264d314569e  a1000/fcos-resnet50-det-a1000/weights.bin
+f6bc449e433b22a85e7ed050542dd8e126ed6c428c2bf666e28167013617f046  c1200/fcos-resnet50-det-c1200/fcos-resnet50-det.ModelGraph.bin
+321399630441609ec70c35842e3ceba097c670eaa880c3afe1574b8eb5ba518d  c1200/fcos-resnet50-det-c1200/fcos-resnet50-det.ModelGraph.bin.txt
+53660a130f192af43c7215f297c842fe146215169f040fd33dedde8ed466fd42  c1200/fcos-resnet50-det-c1200/fcos-resnet50-det.meta
+3388d2cbb9ab515a7ef98a7c73e97fd479f24d6ac071c1615b061f53d98318c4  c1200/fcos-resnet50-det-c1200/fcos-resnet50-det.sdag.bin
+c49c28acfc96f0248e6347e345be02859df9976547c864151085f65eb10d07f5  c1200/fcos-resnet50-det-c1200/weights.bin

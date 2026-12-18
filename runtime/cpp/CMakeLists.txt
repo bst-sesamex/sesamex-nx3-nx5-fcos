@@ -1,0 +1,43 @@
+cmake_minimum_required(VERSION 3.15)
+project(fcos_resnet50_runtime LANGUAGES CXX)
+
+# Common setup: OpenCV, C++17, and the board BSNN runtime (/usr/lib/libbsnnrt.so, bsnn.h headers).
+include("${CMAKE_CURRENT_SOURCE_DIR}/tools/cmake/common_setup.cmake")
+
+set(BSNN_ROOT_OVERRIDE "" CACHE PATH "Optional BSNN release pack bsnn_gcc directory")
+set(RUNTIME_LIB ${BSNN_LIB})
+if(BSNN_ROOT_OVERRIDE)
+ if(NOT EXISTS "${BSNN_ROOT_OVERRIDE}/include/bsnn.h")
+  message(FATAL_ERROR "bsnn.h not found under ${BSNN_ROOT_OVERRIDE}/include")
+ endif()
+ include_directories(${BSNN_ROOT_OVERRIDE}/include)
+ find_library(BSNN_OVERRIDE_LIB NAMES bsnnrt HINTS ${BSNN_ROOT_OVERRIDE}/lib NO_DEFAULT_PATH)
+ if(NOT BSNN_OVERRIDE_LIB)
+  message(FATAL_ERROR "libbsnnrt not found under ${BSNN_ROOT_OVERRIDE}/lib")
+ endif()
+ set(RUNTIME_LIB ${BSNN_OVERRIDE_LIB})
+endif()
+
+set(NEED_LIBCXX OFF)
+if(BSNN_ROOT_OVERRIDE MATCHES "bsnn_clang")
+ set(NEED_LIBCXX ON)
+endif()
+
+function(fcos_add_tool name)
+ add_executable(${name} ${ARGN})
+ target_compile_options(${name} PRIVATE -O3 -Wall -Wextra)
+ if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|AARCH64|ARM64)$")
+  target_compile_options(${name} PRIVATE -march=armv8.2-a+fp16)
+ endif()
+ target_link_libraries(${name} PRIVATE ${OpenCV_LIBS} ${RUNTIME_LIB} ${BSRPC_LIB} pthread stdc++fs dl m)
+ target_link_opencv_sysroot_math(${name})
+ if(NEED_LIBCXX)
+  target_link_libraries(${name} PRIVATE c++ c++abi)
+ endif()
+endfunction()
+
+fcos_add_tool(fcos_resnet50_det src/main.cpp src/timing.cpp)
+fcos_add_tool(fcos_resnet50_bench src/bench.cpp src/timing.cpp)
+
+message(STATUS "DEVICE: ${DEVICE}")
+message(STATUS "Runtime: ${RUNTIME_LIB}")
