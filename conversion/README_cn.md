@@ -19,7 +19,7 @@ bstnnx_run --config configs/c1200/fcos-resnet50-det-c1200/detect.yaml
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `fcos-resnet50-det-a1000` | [configs/a1000/fcos-resnet50-det-a1000/detect.yaml](configs/a1000/fcos-resnet50-det-a1000/detect.yaml) | `./assets/fcos-resnet50-det/fcos-resnet50-det.onnx` | 是 | `./calibration_npy/fcos-resnet50-det` |
-| C1200 | `fcos-resnet50-det-c1200` | [configs/c1200/fcos-resnet50-det-c1200/detect.yaml](configs/c1200/fcos-resnet50-det-c1200/detect.yaml) | `./assets/fcos-resnet50-det/fcos-resnet50-det.onnx` | 是 | `./calibration_npy/fcos-resnet50-det` |
+| NX-3000-D008-M | `fcos-resnet50-det-a1000` | [configs/a1000/fcos-resnet50-det-a1000/detect.yaml](configs/a1000/fcos-resnet50-det-a1000/detect.yaml) | `./assets/fcos-resnet50-det/fcos-resnet50-det.onnx` | 是 | `./calibration_npy/fcos-resnet50-det` |
+| NX-5000-D016-M | `fcos-resnet50-det-c1200` | [configs/c1200/fcos-resnet50-det-c1200/detect.yaml](configs/c1200/fcos-resnet50-det-c1200/detect.yaml) | `./assets/fcos-resnet50-det/fcos-resnet50-det.onnx` | 是 | `./calibration_npy/fcos-resnet50-det` |

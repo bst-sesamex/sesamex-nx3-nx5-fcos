@@ -2,9 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # FCOS ResNet-50 FPN
 
-Target platforms are NX-3 (Kalos board, A1000 chip) and NX-5 (Aura board, C1200 chip).
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
 
-Anchor-free object detector FCOS with ResNet-50 FPN backbone (torchvision COCO weights, 640x640 static input, without hardware InstanceNormalization). Models are compiled with BSTNNX 8.3.1 for Black Sesame NX-3 (A1000) and NX-5 (C1200); this repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
+Anchor-free object detector FCOS with ResNet-50 FPN backbone (torchvision COCO weights, 640x640 static input, without hardware InstanceNormalization). Models are compiled with BSTNNX 8.3.1 for both platforms. This repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
 
 ## Overview
 
@@ -23,7 +23,7 @@ Training code is not part of this repository.
 
 ## Supported models
 
-| Model | Task | Input | Parts | NX-3 (A1000) equivalent FPS | NX-5 (C1200) equivalent FPS |
+| Model | Task | Input | Parts | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `fcos-resnet50-det` | Object detection | 1x3x640x640 | 1 | [13.01](benchmarks/a1000/fcos-resnet50-det-a1000/detect.md) | [19.82](benchmarks/c1200/fcos-resnet50-det-c1200/detect.md) |
 
@@ -31,7 +31,7 @@ Each package runs with random inputs and batch size 1. After one warm-up, a mono
 
 ## Accuracy
 
-| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3 (A1000) INT8 | NX-5 (C1200) INT8 |
+| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `fcos-resnet50-det` | COCO val2017 (500 images, 640x640) | box mAP50-95 / mAP50 | 0.3535 / 0.5335 | - | 0.3401 / 0.5229 |
 
@@ -39,10 +39,10 @@ For the evaluation method, see [evaluator/README.md](./evaluator/README.md).
 
 ## Model packages
 
-| Chip | Model | Package directories (execution order) | Size | Config | Report |
+| Platform | Model | Package directories (execution order) | Size | Config | Report |
 |-|-|-|-:|-|-|
-| A1000 | `fcos-resnet50-det` | `fcos-resnet50-det-a1000` | 84.6 MiB | [1](conversion/configs/a1000/fcos-resnet50-det-a1000/detect.yaml) | [1](benchmarks/a1000/fcos-resnet50-det-a1000/detect.md) |
-| C1200 | `fcos-resnet50-det` | `fcos-resnet50-det-c1200` | 84.6 MiB | [1](conversion/configs/c1200/fcos-resnet50-det-c1200/detect.yaml) | [1](benchmarks/c1200/fcos-resnet50-det-c1200/detect.md) |
+| NX-3000-D008-M | `fcos-resnet50-det` | `fcos-resnet50-det-a1000` | 84.6 MiB | [1](conversion/configs/a1000/fcos-resnet50-det-a1000/detect.yaml) | [1](benchmarks/a1000/fcos-resnet50-det-a1000/detect.md) |
+| NX-5000-D016-M | `fcos-resnet50-det` | `fcos-resnet50-det-c1200` | 84.6 MiB | [1](conversion/configs/c1200/fcos-resnet50-det-c1200/detect.yaml) | [1](benchmarks/c1200/fcos-resnet50-det-c1200/detect.md) |
 
 The model packages are stored in this repository under `model/<chip>/<package>/` and can be used on the board right after cloning. Run `sh tools/verify.sh --chip <chip> <model>` to check every file against the SHA256 in `manifest.yaml`.
 
@@ -73,10 +73,10 @@ read -r -p "PyBSNN wheel path: " PYBSNN_WHEEL
 sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
-Start at the repository root on the board. The C++ demo requires CMake, a C++17 compiler and development files for OpenCV, libbsnnrt and libbsrpc. The build directory uses the chip suffix expected by the launcher. Use `CHIP=a1000` on Kalos or `CHIP=c1200` on Aura.
+Start at the repository root on the board. The C++ demo requires CMake, a C++17 compiler and development files for OpenCV, libbsnnrt and libbsrpc. The build directory uses the chip suffix expected by the launcher. Use `CHIP=a1000` on NX-3000-D008-M or `CHIP=c1200` on NX-5000-D016-M.
 
 ```bash
-# On the board, from the repository root (use --chip a1000 on NX-3 where supported)
+# On the board, from the repository root (use --chip a1000 on NX-3000-D008-M where supported)
 CHIP=c1200
 python3 tools/zoo.py list
 sh tools/verify.sh --chip "$CHIP" fcos-resnet50-det
